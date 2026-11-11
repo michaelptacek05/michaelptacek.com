@@ -1,5 +1,6 @@
 import { ContentContainer } from "../../ContentContainer";
 import Image from "next/image";
+import Link from "next/link";
 import { CzechFlag } from "../../icons/CzechFlag";
 import { cn } from "../../../lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,8 +34,13 @@ export default function Hero() {
                         />
                     </p>
                 </div>
+                <div className="mb-5 space-y-3 leading-relaxed text-pretty text-foreground sm:space-y-2">
+                    <p className="font-mono">
+                        I build fast, accessible websites and web apps, deploy and run them myself, from the first line of code to the live server.
+                    </p>
+                </div>
                 <p className="font-mono">
-                    I build fast, accessible websites and web apps, deploy and run them myself, from the first line of code to the live server.
+                    Currently working <Link href="https://etnetera.cz/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-primary hover:text-primary">@Etnetera</Link>
                 </p>
                 <div className="flex pt-5 gap-4">
                     <CopyEmailButton />

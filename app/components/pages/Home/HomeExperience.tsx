@@ -1,107 +1,7 @@
+import { EXPERIENCES } from "@/app/lib/experience";
 import { Badge } from "@/components/ui/badge";
 import { ContentContainer } from "../../ContentContainer";
 import { SectionHeader } from "../../SectionHeader";
-
-interface ExperienceGroup {
-    title: string;
-    points: string[];
-}
-
-interface Experience {
-    company: string;
-    role: string;
-    type: string;
-    period: string;
-    location?: string;
-    groups: ExperienceGroup[];
-    stack: string[];
-}
-
-const EXPERIENCES: Experience[] = [
-    {
-        company: "MagicWare",
-        role: "UI/UX Designer / Frontend Developer",
-        type: "Freelance",
-        period: "Jan 2024 - Present",
-        location: "Prague, Czechia · Hybrid",
-        groups: [
-            {
-                title: "Frontend Development & React",
-                points: [
-                    "Enhancing existing systems by developing new features and building new pages using React.",
-                    "Integrating frontend applications with APIs and working within a .NET CMS environment.",
-                    "Creating modern websites with dynamic elements, optimizing for SEO, and actively solving complex technical challenges (e.g., within comprehensive reservation systems).",
-                ],
-            },
-            {
-                title: "Legacy Support & Helpdesk",
-                points: [
-                    "Providing ongoing technical support, troubleshooting, and continuous improvement for older web platforms.",
-                    "Fixing bugs and optimizing code using HTML, SCSS, and jQuery, alongside managing and configuring CMS objects.",
-                ],
-            },
-            {
-                title: "UX/UI Design & Prototyping",
-                points: [
-                    "Designing wireframes and interactive prototypes using Figma and Adobe XD for new systems and features.",
-                    "Analyzing and modernizing legacy platforms to enhance user-friendliness, including conducting usability testing for web applications to ensure an optimal user experience.",
-                ],
-            },
-            {
-                title: "Graphic & Visual Design",
-                points: [
-                    "Creating a wide range of digital and print materials, including brochures, flyers, certificates, logos, business cards, and product mockups.",
-                    "Proficient in utilizing the Adobe Creative Suite (InDesign, Illustrator, Photoshop) to deliver high-quality visual assets.",
-                ],
-            },
-        ],
-        stack: ["React", "JavaScript", "HTML", "SCSS", "jQuery", ".NET CMS", "Figma", "Adobe XD", "Adobe Suite"],
-    },
-    {
-        company: "Freelance",
-        role: "Freelance Web Developer",
-        type: "Freelance",
-        period: "Apr 2024 - Present",
-        groups: [
-            {
-                title: "Full-Stack Web Development",
-                points: [
-                    "Building modern, scalable web applications and blazing-fast websites from scratch using Next.js and Astro.",
-                    "Handling the entire development cycle, from frontend dynamics to backend integrations and deployment.",
-                ],
-            },
-            {
-                title: "Technical SEO & Performance",
-                points: [
-                    "Optimizing websites for maximum loading speed and top Core Web Vitals scores.",
-                    "Implementing semantic HTML, accessibility standards, and advanced technical SEO to ensure optimal search engine visibility.",
-                ],
-            },
-            {
-                title: "UX/UI Design",
-                points: [
-                    "Designing intuitive user interfaces and complete experiences from initial wireframes to high-fidelity interactive prototypes in Figma.",
-                    "Focusing on user-centric design, responsive layouts, and maximizing conversion rates.",
-                ],
-            },
-            {
-                title: "Server Management & Hosting",
-                points: [
-                    "Operating and maintaining Virtual Private Servers (VPS) to provide secure, reliable hosting solutions for clients.",
-                    "Handling server configuration, ongoing maintenance, domain management, and seamless application deployments.",
-                ],
-            },
-            {
-                title: "Project Delivery",
-                points: [
-                    "Managing the entire lifecycle of freelance projects independently from concept to launch.",
-                    "Translating clients' business requirements into functional, maintainable technical solutions and providing continuous support.",
-                ],
-            },
-        ],
-        stack: ["Next.js", "Astro.js", "Node.js", "PostgreSQL", "Docker", "Tailwind", "Figma", "VPS"],
-    },
-];
 
 export default function HomeExperience() {
     return (
@@ -134,10 +34,14 @@ export default function HomeExperience() {
                                         <p className="font-mono text-sm text-primary">
                                             {exp.role}
                                         </p>
-                                        <span className="text-muted-foreground/40 text-xs">·</span>
-                                        <span className="font-mono text-xs text-muted-foreground">
-                                            {exp.type}
-                                        </span>
+                                        {exp.type && (
+                                            <>
+                                                <span className="text-muted-foreground/40 text-xs">·</span>
+                                                <span className="font-mono text-xs text-muted-foreground">
+                                                    {exp.type}
+                                                </span>
+                                            </>
+                                        )}
                                         {exp.location && (
                                             <>
                                                 <span className="text-muted-foreground/40 text-xs">·</span>
@@ -168,13 +72,15 @@ export default function HomeExperience() {
                                         </div>
                                     )}
 
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {exp.stack.map((tech, i) => (
-                                            <Badge variant="outline" className="font-mono text-xs" key={i}>
-                                                {tech}
-                                            </Badge>
-                                        ))}
-                                    </div>
+                                    {exp.stack.length > 0 && (
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {exp.stack.map((tech, i) => (
+                                                <Badge variant="outline" className="font-mono text-xs" key={i}>
+                                                    {tech}
+                                                </Badge>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         ))}

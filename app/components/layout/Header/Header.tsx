@@ -15,10 +15,10 @@ export default function Header() {
                 </Link>
                 <div className="flex items-center gap-6">
                     <Link
-                        href="/clients"
+                        href="https://blog.michaelptacek.com"
                         className="font-sans text-xs font-medium uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
                     >
-                        Clients
+                        Blog
                     </Link>
                     <ThemeToggle />
                 </div>

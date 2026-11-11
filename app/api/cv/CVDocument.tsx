@@ -1,3 +1,4 @@
+import { EXPERIENCES } from "@/app/lib/experience";
 import {
     Document,
     Page,
@@ -16,11 +17,11 @@ const TEXT   = "#111827";
 const s = StyleSheet.create({
     page: {
         fontFamily: "Helvetica",
-        fontSize: 9.5,
+        fontSize: 9,
         color: TEXT,
         backgroundColor: "#ffffff",
-        paddingTop: 36,
-        paddingBottom: 36,
+        paddingTop: 28,
+        paddingBottom: 28,
         paddingHorizontal: 44,
     },
 
@@ -29,13 +30,13 @@ const s = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "flex-start",
-        marginBottom: 12,
+        marginBottom: 8,
     },
     headerLeft: { flex: 1, marginRight: 16 },
     photo: {
-        width: 74,
-        height: 74,
-        borderRadius: 37,
+        width: 62,
+        height: 62,
+        borderRadius: 31,
     },
     name: {
         fontFamily: "Helvetica-Bold",
@@ -64,25 +65,25 @@ const s = StyleSheet.create({
     divider: {
         borderBottomWidth: 1,
         borderBottomColor: BORDER,
-        marginBottom: 10,
+        marginBottom: 7,
     },
 
     /* ── Section ── */
-    section: { marginBottom: 10 },
+    section: { marginBottom: 7 },
     sectionHeading: {
         fontFamily: "Helvetica-Bold",
         fontSize: 7.5,
         textTransform: "uppercase",
         letterSpacing: 1,
         color: MUTED,
-        marginBottom: 6,
+        marginBottom: 4,
     },
     bodyText: {
         color: MUTED,
     },
 
     /* ── Experience ── */
-    expBlock: { marginBottom: 8 },
+    expBlock: { marginBottom: 6 },
     expHeader: {
         flexDirection: "row",
         justifyContent: "space-between",
@@ -112,7 +113,7 @@ const s = StyleSheet.create({
     },
     bullet: {
         flexDirection: "row",
-        marginBottom: 2,
+        marginBottom: 1,
     },
     dot: {
         width: 3,
@@ -279,49 +280,28 @@ export function CVDocument({ avatarSrc }: Props) {
                 <View style={s.section}>
                     <Text style={s.sectionHeading}>Experience</Text>
 
-                    <View style={s.expBlock}>
-                        <View style={s.expHeader}>
-                            <Text style={s.expTitle}>
-                                Frontend Developer & UI/UX Designer -{" "}
-                                <Text style={s.expCompany}>MagicWare s.r.o.</Text>
-                            </Text>
-                            <Text style={s.expPeriod}>Jan 2024 - Present</Text>
-                        </View>
-                        <Text style={s.expMeta}>Prague · On-site · promoted from internship (UI Designer)</Text>
-                        {[
-                            "Developing new features and pages in React for a large-scale reservation system for travel agencies, integrating the frontend with APIs in a .NET CMS environment.",
-                            "Modernizing legacy web platforms by fixing bugs and optimizing code (HTML, SCSS, jQuery) and managing CMS objects.",
-                            "Designing wireframes and interactive prototypes in Figma and Adobe XD; conducting usability testing and analysis of existing systems.",
-                            "Creating graphic designs for applications and print materials (logos, brochures, mockups) in Adobe Creative Suite.",
-                        ].map((pt, i) => (
-                            <View key={i} style={s.bullet}>
-                                <View style={s.dot} />
-                                <Text style={s.bulletText}>{pt}</Text>
+                    {EXPERIENCES.map((exp) => (
+                        <View key={`${exp.company}-${exp.period}`} style={s.expBlock} wrap={false}>
+                            <View style={s.expHeader}>
+                                <Text style={s.expTitle}>
+                                    {exp.role} -{" "}
+                                    <Text style={s.expCompany}>{exp.company}</Text>
+                                </Text>
+                                <Text style={s.expPeriod}>{exp.period}</Text>
                             </View>
-                        ))}
-                    </View>
-
-                    <View style={s.expBlock}>
-                        <View style={s.expHeader}>
-                            <Text style={s.expTitle}>
-                                Freelance Web Developer -{" "}
-                                <Text style={s.expCompany}>Self-employed</Text>
-                            </Text>
-                            <Text style={s.expPeriod}>Apr 2024 - Present</Text>
+                            {(exp.type || exp.location) && (
+                                <Text style={s.expMeta}>
+                                    {[exp.type, exp.location].filter(Boolean).join(" · ")}
+                                </Text>
+                            )}
+                            {exp.cvPoints.map((point) => (
+                                <View key={point} style={s.bullet}>
+                                    <View style={s.dot} />
+                                    <Text style={s.bulletText}>{point}</Text>
+                                </View>
+                            ))}
                         </View>
-                        <Text style={s.expMeta}>Prague · end-to-end custom projects from concept to launch</Text>
-                        {[
-                            "Building modern web applications and fast websites from scratch in Next.js and Astro, from design through frontend and backend integrations to deployment.",
-                            "Optimizing technical SEO and Core Web Vitals (semantic HTML, accessibility, loading speed).",
-                            "Operating and maintaining a self-managed VPS, handling server configuration, domain management, and application deployments for clients.",
-                            "Independently managing the full project lifecycle from first contact to handover and ongoing support.",
-                        ].map((pt, i) => (
-                            <View key={i} style={s.bullet}>
-                                <View style={s.dot} />
-                                <Text style={s.bulletText}>{pt}</Text>
-                            </View>
-                        ))}
-                    </View>
+                    ))}
                 </View>
 
                 <View style={s.divider} />
