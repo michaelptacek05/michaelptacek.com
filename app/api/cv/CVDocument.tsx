@@ -369,7 +369,7 @@ export function CVDocument({ avatarSrc }: Props) {
                                     marginRight: 6,
                                 }}>
                                     <Text style={{ fontSize: 6.5, color: GREEN, fontFamily: "Helvetica-Bold" }}>
-                                        UPCOMING
+                                        Currently studying
                                     </Text>
                                 </View>
                                 <Text style={s.expPeriod}>Sep 2026</Text>

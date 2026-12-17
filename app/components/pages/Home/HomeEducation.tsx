@@ -35,7 +35,7 @@ export function HomeEducation() {
                                 <div className="flex items-center gap-2">
                                     {edu.upcoming && (
                                         <Badge className="font-mono text-xs bg-primary/10 text-primary border-primary/30 hover:bg-primary/10">
-                                            Upcoming
+                                            Currently studying
                                         </Badge>
                                     )}
                                     <span className="font-mono text-xs text-muted-foreground whitespace-nowrap">
